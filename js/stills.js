@@ -9,12 +9,11 @@ const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { c
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const DUR = 2500;
 const slides = document.getElementById("slides"), gal = document.getElementById("gal");
-const bar = document.getElementById("sBar");
 const playBtn = document.getElementById("sPlay");
 const PAUSE = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
 const PLAY = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>';
 
-let order = [], idx = 0, timer = null, playing = !reduce, hover = false, t0 = 0, raf = 0;
+let order = [], idx = 0, timer = null, playing = !reduce, hover = false;
 
 function build() {
   order = shuffle(files);
@@ -39,11 +38,8 @@ function go(i, first) {
 }
 
 function restart() {
-  clearTimeout(timer); cancelAnimationFrame(raf); bar.style.width = "0%";
+  clearTimeout(timer);
   if (!playing || hover || document.hidden) return;
-  t0 = performance.now();
-  const tick = t => { bar.style.width = Math.min(100, (t - t0) / DUR * 100) + "%"; if (t - t0 < DUR) raf = requestAnimationFrame(tick); };
-  raf = requestAnimationFrame(tick);
   timer = setTimeout(() => go(idx + 1), DUR);
 }
 
