@@ -2,7 +2,7 @@
 {
 // Projects, in the order supplied. yt = YouTube video id, pl = YouTube playlist id, ig = Instagram path.
 const P=[
- {t:"Basha Basha",a:"@zukksh × @young_zuksh × @fl.ex.20",c:"mv",k:"Music video",r:"DOP & Producer",g:"MDLBEAST Distribution",yt:"vCnP3DCMri0"},
+ {t:"Basha Basha",a:"@zukksh × @young_zuksh × @fl.ex.20",c:"mv",k:"Music video",r:"DOP & Producer",g:"MDLBEAST",yt:"vCnP3DCMri0"},
  {t:"مصعبش عليك",a:"@sola_omar15",c:"mv",k:"Music video",r:"DOP & Video Editor",g:"",yt:"t7RQkDkl73k"},
  {t:"3ady Sahla — Teasers",a:"@marwanmoussaa",c:"ad",k:"Campaign teasers",r:"DOP & Video Editor",g:"@kord.agency × @eg.iqos",ig:"p/DcRiBWtAGN2"},
  {t:"Haircode × Marawan Atia",a:"@haircodeg × @marawan_atia20",c:"ad",k:"Brand film",r:"DOP & Video Editor",g:"@findzegy",ig:"p/DOy3RYwAKbq"},
@@ -28,7 +28,7 @@ const F=[["all","All"],["mv","Music videos"],["ad","Commercials"],["film","Short
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const ytIcon='<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.6 2.6 0 0 0 2.4 7.2 27 27 0 0 0 2 12a27 27 0 0 0 .4 4.8 2.6 2.6 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8A27 27 0 0 0 22 12a27 27 0 0 0-.4-4.8zM10 15V9l5.2 3z"/></svg>';
 const igIcon='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg>';
-const thumb=p=>p.yt?`<img loading="lazy" alt="" src="https://i.ytimg.com/vi/${p.yt}/maxresdefault.jpg" onerror="this.onerror=()=>this.remove();this.src='https://i.ytimg.com/vi/${p.yt}/hqdefault.jpg'">`:"";
+const thumb=p=>p.img?`<img loading="lazy" alt="" src="${p.img}">`:p.yt?`<img loading="lazy" alt="" src="https://i.ytimg.com/vi/${p.yt}/maxresdefault.jpg" onerror="this.onerror=()=>this.remove();this.src='https://i.ytimg.com/vi/${p.yt}/hqdefault.jpg'">`:"";
 const card=(p,i)=>`
   <button class="card" type="button" data-open="${i}" aria-label="Play ${esc(p.t)}">
     <div class="frame">
@@ -78,7 +78,7 @@ function open(i){
   const p=P[i];if(!p)return;let src,url;
   if(p.yt){src=`https://www.youtube.com/embed/${p.yt}?autoplay=1&rel=0`;url=`https://www.youtube.com/watch?v=${p.yt}`;}
   else if(p.pl){src=`https://www.youtube.com/embed/videoseries?list=${p.pl}&rel=0`;url=`https://www.youtube.com/playlist?list=${p.pl}`;}
-  else{src=`https://www.instagram.com/${p.ig}/embed/captioned/`;url=`https://www.instagram.com/${p.ig}/`;}
+  else{src=`https://www.instagram.com/p/${p.ig.split("/").pop()}/embed/captioned/`;url=`https://www.instagram.com/${p.ig}/`;} // reels only embed via the /p/ address
   document.getElementById("dT").textContent=p.t;
   document.getElementById("dS").textContent=[p.a,p.r,p.g].filter(Boolean).join(" · ");
   dV.className="vid"+(p.ig?" ig":"");
