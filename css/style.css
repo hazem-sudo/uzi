@@ -125,3 +125,16 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
 .stats{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media(max-width:800px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .stats b{font-variant-numeric:tabular-nums}
+
+/* labels: centred heading + endless sliding strip */
+.labels p{text-align:center}
+.marquee{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.labels .marquee .track{display:flex;width:max-content;animation:slide 40s linear infinite}
+.labels .marquee:hover .track{animation-play-state:paused}
+.labels .marquee .set{display:flex;flex-wrap:nowrap;gap:0;font-family:Archivo,sans-serif;font-size:clamp(20px,2.2vw,28px);font-weight:700;color:#9a9ea4}
+.labels .marquee .set span{white-space:nowrap;padding-inline:clamp(24px,3vw,44px);position:relative}
+.labels .marquee .set span::after{content:"";position:absolute;right:-4px;top:50%;width:8px;height:8px;border-radius:50%;background:var(--chrome);transform:translateY(-50%)}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.labels .marquee{-webkit-mask-image:none;mask-image:none}.labels .marquee .track{animation:none;width:auto;justify-content:center}.labels .marquee .set{flex-wrap:wrap;justify-content:center;row-gap:14px}.labels .marquee .set[aria-hidden]{display:none}}
+.labels .marquee{display:block}
+.labels .marquee .track{flex-wrap:nowrap;gap:0}
