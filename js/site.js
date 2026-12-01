@@ -11,17 +11,17 @@ const P=[
  {t:"A3en Alil",a:"@onuyofficial_",c:"mv",k:"Music video",r:"DOP & Producer",g:"@empire.wana",yt:"-1l2Psb6B6E"},
  {t:"2x1",a:"@tarekelsheikhofficial × @hadymoamer",c:"mv",k:"Music video",r:"DOP",g:"@music_yard_official",ig:"p/DZDayy-gCM_",img:"images/work/2x1.jpg"},
  {t:"Fomanshi",a:"@arsenikofficial × @aboelanwar × @mo3gezaaaaaa",c:"mv",k:"Music video",r:"DOP & Video Editor",g:"",yt:"gpdSUSMqtsE"},
- {t:"Men Yesadk",a:"Short film",c:"film",k:"Short film",r:"DOP",g:"@kord.agency",yt:"GNzqrVxFxR8"},
+ {t:"Men Yesadk",a:"Short film",c:"film",k:"Short film",r:"DOP",g:"@kord.agency",yt:"GNzqrVxFxR8",img:"images/work/men-yesadk.jpg"},
  {t:"Twist Energy Drink × Yonyo",a:"@twist.energy.drink × @itsyonyo",c:"ad",k:"Ad · music video",r:"DOP & Video Editor",g:"@kord.agency",ig:"reel/DC64MMxI10S",img:"images/work/twist.jpg"},
  {t:"Death May Take a Friend but Never Take the Bond",a:"Short film",c:"film",k:"Short film",r:"DOP",g:"@pixipine.egypt · @sonyalphaeg · @nanlite_egypt · @general_group.eg · @advancedmedia.eg",ig:"reel/Df7p6D2gBO_",img:"images/work/death-may-take-a-friend.jpg"},
- {t:"Alby Mat",a:"@showkeyofficiall",c:"mv",k:"Music video",r:"DOP",g:"@universalmusicmena",yt:"GNE8BfGsuHk"},
+ {t:"Alby Mat",a:"@showkeyofficiall",c:"mv",k:"Music video",r:"DOP",g:"@universalmusicmena",yt:"GNE8BfGsuHk",img:"images/work/alby-mat.jpg"},
  {t:"A3da2i",a:"@onuyofficial_",c:"mv",k:"Music video",r:"DOP & Producer",g:"@empire.wana",yt:"yQ2uCOji10U"},
  {t:"7adana",a:"@onuyofficial_",c:"mv",k:"Music video",r:"DOP & Producer",g:"@empire.wana",yt:"oT5q-yic4yo"},
  {t:"Mama",a:"@onuyofficial_",c:"mv",k:"Music video",r:"DOP & Producer",g:"@empire.wana",yt:"ZeziIV5tLA8"},
  {t:"3ada w Fat",a:"@showkeyofficiall",c:"mv",k:"Music video",r:"DOP & Video Editor",g:"@universalmusicmena",yt:"Ekt0AcRI8h4"},
  {t:"Le3bet",a:"@showkeyofficiall × @dj_tottii",c:"mv",k:"Music video",r:"DOP",g:"@music_yard_official",yt:"2kTuk_umkiI"},
  {t:"Project Meem — Concert",a:"@marwanmoussaa × @marwanpablo_",c:"live",k:"Live concert",r:"DOP",g:"@kord.agency",ig:"reel/DKPikEAsuNp",img:"images/work/project-meem.jpg"},
- {t:"The After School Records × Takwene Vol. 1",a:"10 music videos",c:"mv",k:"Music video series",r:"Director, Video Editor & DOP",g:"takwene",pl:"PLD0U4wMSpmhsRpTKZzwOY2n4bmjMfVbBu"}
+ {t:"The After School Records × Takwene Vol. 1",a:"10 music videos",c:"mv",k:"Music video series",r:"Director, Video Editor & DOP",g:"takwene",pl:"PLD0U4wMSpmhsRpTKZzwOY2n4bmjMfVbBu",img:"images/work/after-school.jpg"}
 ];
 window.UZI_PROJECTS=P;
 const F=[["all","All"],["mv","Music videos"],["ad","Commercials"],["film","Short films"],["live","Live"]];
