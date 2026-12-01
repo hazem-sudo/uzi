@@ -264,3 +264,4 @@ header.wrap.scrolled{background:rgba(10,10,11,.94);box-shadow:0 10px 30px rgba(0
   .hero{height:auto}.show{height:78vh}
 }
 @media(max-width:720px) and (prefers-reduced-motion:reduce){nav#mainnav,.menu-btn span{transition:none}}
+.hero{grid-template-columns:minmax(0,1fr)}
