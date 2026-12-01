@@ -55,6 +55,9 @@ if(grid){
   render();
 }
 document.querySelectorAll("[data-count]").forEach(el=>{const c=el.dataset.count;el.textContent=c?P.filter(p=>p.c===c).length:P.length;});
+// navbar gets a deeper shadow once the page scrolls
+const hdr=document.querySelector("header");
+if(hdr){const onS=()=>hdr.classList.toggle("scrolled",scrollY>10);addEventListener("scroll",onS,{passive:true});onS();}
 document.querySelectorAll("[data-yr]").forEach(el=>el.textContent=new Date().getFullYear());
 
 // Count-up numbers: [data-to] elements count from 0 when they scroll into view.

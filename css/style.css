@@ -205,3 +205,29 @@ nav a:focus-visible,.logo:focus-visible{outline:2px solid #fff;outline-offset:2p
 /* faster slideshow: 2.5s per frame */
 .slide{transition:opacity .7s ease}
 .slide.on img{animation-duration:3.2s}
+
+/* ---- navbar v3: slimmer centred capsule, smaller logo ---- */
+header.wrap{width:calc(100% - 24px);max-width:1200px;margin:14px auto 0;padding:6px 6px 6px 20px;top:14px;
+  border:1px solid transparent;
+  background:linear-gradient(rgba(14,15,17,.74),rgba(14,15,17,.74)) padding-box,
+             linear-gradient(120deg,rgba(255,255,255,.32),rgba(255,255,255,.06) 35%,rgba(255,255,255,.06) 65%,rgba(255,255,255,.26)) border-box;
+  box-shadow:0 10px 30px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.06);transition:box-shadow .3s,background .3s}
+header.wrap.scrolled{background:linear-gradient(rgba(12,13,15,.9),rgba(12,13,15,.9)) padding-box,
+             linear-gradient(120deg,rgba(255,255,255,.36),rgba(255,255,255,.08) 35%,rgba(255,255,255,.08) 65%,rgba(255,255,255,.3)) border-box;
+  box-shadow:0 14px 40px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.07)}
+.logo{gap:10px}
+.logo .mk{font-size:14px;letter-spacing:.2em;font-weight:600;line-height:1}
+.logo .mk b{font-weight:800}
+.logo .tag{font-size:9.5px;letter-spacing:.2em;padding:4px 7px;border-color:rgba(217,220,225,.28);color:var(--mute)}
+nav{gap:2px}
+nav a{font-size:13.5px;font-weight:500;padding:9px 15px;letter-spacing:.01em}
+nav a[aria-current=page]{background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+nav a.cta{margin-left:8px;padding:9px 18px;font-weight:600}
+.hero,.show{height:calc(100vh - 82px)}
+@media(max-width:720px){
+  header.wrap{width:calc(100% - 16px);margin:8px auto 0;top:8px;padding:8px 10px;border-radius:20px}
+  .logo .mk{font-size:13px}
+  nav a{font-size:13px;padding:8px 11px}
+  nav a.cta{margin-left:4px;padding:8px 14px}
+}
+@media(max-width:600px){.hero{height:auto}.show{height:78vh}}
