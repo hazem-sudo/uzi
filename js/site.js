@@ -57,6 +57,20 @@ if(grid){
 document.querySelectorAll("[data-count]").forEach(el=>{const c=el.dataset.count;el.textContent=c?P.filter(p=>p.c===c).length:P.length;});
 document.querySelectorAll("[data-yr]").forEach(el=>el.textContent=new Date().getFullYear());
 
+// Count-up numbers: [data-to] elements count from 0 when they scroll into view.
+const nums=[...document.querySelectorAll("[data-to]")];
+if(nums.length&&"IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion: reduce)").matches){
+  const fmt=(el,v)=>{el.textContent=v+(el.dataset.suffix||"");};
+  nums.forEach(el=>fmt(el,0));
+  const io=new IntersectionObserver(es=>es.forEach(e=>{
+    if(!e.isIntersecting)return;io.unobserve(e.target);
+    const el=e.target,to=+el.dataset.to,dur=1600,t0=performance.now();
+    const step=t=>{const k=Math.min(1,(t-t0)/dur),ease=1-Math.pow(1-k,3);fmt(el,Math.round(to*ease));if(k<1)requestAnimationFrame(step);};
+    requestAnimationFrame(step);
+  }),{threshold:.4});
+  nums.forEach(el=>io.observe(el));
+}
+
 // Video player dialog, added to every page.
 document.body.insertAdjacentHTML("beforeend",`<dialog id="dlg" aria-labelledby="dT"><div class="mod"><div class="top"><div><h3 id="dT"></h3><div class="sub" id="dS"></div></div><button class="x" type="button" id="dX" aria-label="Close video"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div><div class="vid" id="dV"></div><a class="ext" id="dL" href="#" target="_blank" rel="noopener">Open on the original site</a></div></dialog>`);
 const dlg=document.getElementById("dlg"),dV=document.getElementById("dV");
