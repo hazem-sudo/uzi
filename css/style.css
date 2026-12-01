@@ -19,10 +19,10 @@ header{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;justify-cont
 .logo span{color:var(--mute);font-size:14px}
 nav{display:flex;flex-wrap:wrap;gap:6px 26px;font-size:14px;font-weight:500}
 nav a{padding:10px 0}
-.hero{position:relative;margin:28px max(5vw,16px) 0;aspect-ratio:16/9;max-height:78vh;min-height:420px;border-radius:6px;overflow:hidden;background:var(--panel);border:1px solid var(--line);display:flex;align-items:flex-end}
-.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,11,.15) 30%,rgba(10,10,11,.92))}
-.hero-in{position:relative;z-index:1;padding:clamp(24px,4vw,56px);display:flex;flex-direction:column;gap:16px;width:100%}
+.hero{position:relative;width:100%;height:calc(100vh - 81px);min-height:560px;max-height:1100px;overflow:hidden;background:#d9d9d9;display:flex;align-items:flex-end}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 30%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,10,11,.9) 0%,rgba(10,10,11,.55) 38%,rgba(10,10,11,0) 66%),linear-gradient(180deg,rgba(10,10,11,0) 55%,rgba(10,10,11,.85) 100%)}
+.hero-in{position:relative;z-index:1;padding:clamp(28px,5vw,72px) max(5vw,16px);display:flex;flex-direction:column;gap:16px;width:100%}
 .hero h1{margin:0;font-size:clamp(46px,8vw,124px)}
 .hero p{margin:0;font-size:clamp(16px,1.6vw,20px);color:var(--soft);max-width:60ch}
 .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
@@ -81,7 +81,7 @@ dialog::backdrop{background:rgba(5,5,6,.92)}
 .vid.ig{aspect-ratio:auto;height:min(82vh,780px);max-width:440px;margin:0 auto;background:#fff}
 .vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .mod .ext{font-size:14px;color:var(--soft);text-decoration:underline;text-underline-offset:3px}
-@media(max-width:600px){.hero{min-height:520px;aspect-ratio:auto}.logo span{display:none}}
+@media(max-width:600px){.hero{height:auto;min-height:640px}.hero img{object-position:68% 20%}.hero::after{background:linear-gradient(180deg,rgba(10,10,11,.1) 25%,rgba(10,10,11,.92) 70%)}.logo span{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.frame img{transition:none}.card:hover .frame img{transform:none}}
 /* ---- multi-page additions ---- */
 nav a[aria-current=page]{color:#fff;border-bottom:2px solid var(--silver)}
@@ -115,3 +115,10 @@ textarea{min-height:120px;resize:vertical}
 input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--silver);outline-offset:1px}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px}
 .slim{padding-block:28px;border-top:1px solid var(--line);color:var(--mute);font-size:13px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+
+/* centred footer band (contact details live on the contact page) */
+.band-foot{display:flex;flex-direction:column;align-items:center;text-align:center;gap:22px}
+.band-foot .k{margin:0}
+.band-foot small{margin-top:40px}
+.btn.dark{background:#0a0a0b;color:#eceef1;border-color:#0a0a0b}
+.btn.dark:hover{color:#fff;background:#1c1d20}
