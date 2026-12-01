@@ -1,13 +1,13 @@
 // Stills page: full-screen shuffled slideshow (crossfade + slow zoom) and gallery.
-// To add a still: put still-16.jpg in images/stills/ and a smaller copy in images/stills/thumbs/, then raise COUNT.
+// To add a still: put still-26.jpg in images/stills/ and a smaller copy in images/stills/thumbs/, then raise COUNT.
 {
-const COUNT = 15;
+const COUNT = 25;
 const files = Array.from({length: COUNT}, (_, i) => `still-${String(i + 1).padStart(2, "0")}.jpg`);
 const big = f => `images/stills/${f}`, small = f => `images/stills/thumbs/${f}`;
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const DUR = 6000;
+const DUR = 2500;
 const slides = document.getElementById("slides"), gal = document.getElementById("gal");
 const bar = document.getElementById("sBar");
 const playBtn = document.getElementById("sPlay");

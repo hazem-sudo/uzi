@@ -202,3 +202,6 @@ nav a:focus-visible,.logo:focus-visible{outline:2px solid #fff;outline-offset:2p
 .show-t h1{margin:0;font-size:clamp(56px,9vw,132px)}
 .show-t p{margin:0;color:var(--soft);font-size:clamp(16px,1.5vw,19px);max-width:52ch}
 @media(max-width:600px){.show{aspect-ratio:auto;height:78vh;min-height:480px;margin-top:0}}
+/* faster slideshow: 2.5s per frame */
+.slide{transition:opacity .7s ease}
+.slide.on img{animation-duration:3.2s}
