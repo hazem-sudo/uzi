@@ -19,7 +19,7 @@ header{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;justify-cont
 .logo span{color:var(--mute);font-size:14px}
 nav{display:flex;flex-wrap:wrap;gap:6px 26px;font-size:14px;font-weight:500}
 nav a{padding:10px 0}
-.hero{position:relative;width:100%;height:calc(100vh - 81px);min-height:560px;max-height:1100px;overflow:hidden;background:#d9d9d9;display:flex;align-items:center}
+.hero{position:relative;width:100%;height:calc(100vh - 81px);min-height:560px;max-height:1100px;overflow:hidden;background:#d9d9d9;display:grid;align-items:center;justify-items:start}
 .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 22%}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,10,11,.94) 0%,rgba(10,10,11,.72) 30%,rgba(10,10,11,.15) 52%,rgba(10,10,11,0) 64%),linear-gradient(180deg,rgba(10,10,11,0) 75%,rgba(10,10,11,.6) 100%)}
 .hero-in{position:relative;z-index:1;padding:clamp(28px,5vw,72px) max(5vw,16px);display:flex;flex-direction:column;gap:16px;width:min(100%,760px)}
@@ -81,7 +81,7 @@ dialog::backdrop{background:rgba(5,5,6,.92)}
 .vid.ig{aspect-ratio:auto;height:min(82vh,780px);max-width:440px;margin:0 auto;background:#fff}
 .vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .mod .ext{font-size:14px;color:var(--soft);text-decoration:underline;text-underline-offset:3px}
-@media(max-width:600px){.hero{height:auto;min-height:680px;align-items:flex-end}.hero img{object-position:62% 15%}.hero::after{background:linear-gradient(180deg,rgba(10,10,11,.1) 25%,rgba(10,10,11,.92) 70%)}.logo span{display:none}}
+@media(max-width:600px){.hero{height:auto;min-height:680px;align-items:end}.hero img{object-position:62% 15%}.hero::after{background:linear-gradient(180deg,rgba(10,10,11,.1) 25%,rgba(10,10,11,.92) 70%)}.logo span{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.frame img{transition:none}.card:hover .frame img{transform:none}}
 /* ---- multi-page additions ---- */
 nav a[aria-current=page]{color:#fff;border-bottom:2px solid var(--silver)}
