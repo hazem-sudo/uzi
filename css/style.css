@@ -193,3 +193,4 @@ nav a:focus-visible,.logo:focus-visible{outline:2px solid #fff;outline-offset:2p
 .gi:hover img{transform:scale(1.03);filter:brightness(1.08)}
 @media(max-width:600px){.show{aspect-ratio:4/3;max-height:none;margin-top:24px}.count b{font-size:22px}}
 @media(prefers-reduced-motion:reduce){.slide{transition:none}.slide.on img{animation:none}.gi img{transition:none}}
+.thumbs{position:relative}

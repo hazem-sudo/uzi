@@ -39,7 +39,8 @@ function go(i, first) {
   // restart the slow zoom on the new slide
   const im = s[i].querySelector("img"); im.style.animation = "none"; void im.offsetWidth; im.style.animation = "";
   t[i].classList.add("on"); t[i].setAttribute("aria-selected", "true");
-  t[i].scrollIntoView({block: "nearest", inline: "center", behavior: first || reduce ? "auto" : "smooth"});
+  // scroll only the strip sideways, never the page
+  thumbs.scrollTo({left: t[i].offsetLeft - (thumbs.clientWidth - t[i].clientWidth) / 2, behavior: first || reduce ? "auto" : "smooth"});
   now.textContent = i + 1;
   restart();
 }
