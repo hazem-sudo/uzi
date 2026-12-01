@@ -55,6 +55,16 @@ if(grid){
   render();
 }
 document.querySelectorAll("[data-count]").forEach(el=>{const c=el.dataset.count;el.textContent=c?P.filter(p=>p.c===c).length:P.length;});
+// mobile dropdown menu
+const mb=document.querySelector(".menu-btn"),mn=document.getElementById("mainnav");
+if(mb&&mn){
+  const setOpen=o=>{mn.classList.toggle("open",o);mb.setAttribute("aria-expanded",String(o));mb.setAttribute("aria-label",o?"Close menu":"Open menu");document.body.classList.toggle("menu-open",o);};
+  mb.addEventListener("click",()=>setOpen(!mn.classList.contains("open")));
+  mn.addEventListener("click",e=>{if(e.target.closest("a"))setOpen(false);});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&mn.classList.contains("open")){setOpen(false);mb.focus();}});
+  document.addEventListener("click",e=>{if(mn.classList.contains("open")&&!e.target.closest("header"))setOpen(false);});
+  matchMedia("(min-width:721px)").addEventListener("change",m=>{if(m.matches)setOpen(false);});
+}
 // navbar gets a deeper shadow once the page scrolls
 const hdr=document.querySelector("header");
 if(hdr){const onS=()=>hdr.classList.toggle("scrolled",scrollY>10);addEventListener("scroll",onS,{passive:true});onS();}
