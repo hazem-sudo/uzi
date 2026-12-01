@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=9">
+<link rel="stylesheet" href="css/style.css?v=10">
 </head>
 <body>
 <header class="wrap">
@@ -18,25 +18,18 @@
   <nav aria-label="Main"><a href="index.html">Home</a><a href="work.html">Work</a><a href="stills.html" aria-current="page">Stills</a><a href="about.html">About</a><a class="cta" href="contact.html">Contact</a></nav>
 </header>
 <main>
-  <section class="wrap page-head">
-    <h1 class="disp chrome-t">Stills</h1>
-    <p>Frames from music videos, commercials and short films — shuffled on every visit.</p>
-  </section>
 
   <section class="show" aria-roledescription="carousel" aria-label="Stills slideshow">
     <div class="slides" id="slides"></div>
     <div class="show-ui">
-      <div class="show-l">
-        <button class="sbtn" type="button" id="sPrev" aria-label="Previous still"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-        <button class="sbtn" type="button" id="sNext" aria-label="Next still"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-        <button class="sbtn" type="button" id="sPlay" aria-label="Pause slideshow" aria-pressed="false"></button>
+      <div class="show-t">
+        <h1 class="disp chrome-t">Stills</h1>
+        <p>Frames from music videos, commercials and short films — shuffled on every visit.</p>
       </div>
-      <div class="count" aria-live="polite"><b id="sNow">1</b><span> / </span><span id="sAll">15</span></div>
+      <button class="sbtn" type="button" id="sPlay" aria-label="Pause slideshow" aria-pressed="false"></button>
     </div>
     <div class="prog" aria-hidden="true"><i id="sBar"></i></div>
   </section>
-
-  <div class="wrap thumbs" id="thumbs" role="tablist" aria-label="Choose a still"></div>
 
   <section class="wrap gal-wrap" aria-labelledby="galH">
     <div class="bar"><h2 id="galH">All Stills</h2><button class="btn" type="button" id="shuffle">Shuffle</button></div>
@@ -50,6 +43,6 @@
   <small>© <span data-yr>2026</span> Youssef Mohamed (Uzi). All films belong to their respective artists and labels.</small>
 </footer>
 <script src="js/site.js?v=7"></script>
-<script src="js/stills.js?v=2"></script>
+<script src="js/stills.js?v=3"></script>
 </body>
 </html>

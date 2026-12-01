@@ -1,4 +1,4 @@
-// Stills page: shuffled slideshow (crossfade + slow zoom), thumbnail strip and gallery.
+// Stills page: full-screen shuffled slideshow (crossfade + slow zoom) and gallery.
 // To add a still: put still-16.jpg in images/stills/ and a smaller copy in images/stills/thumbs/, then raise COUNT.
 {
 const COUNT = 15;
@@ -8,8 +8,8 @@ const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { c
 
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const DUR = 6000;
-const slides = document.getElementById("slides"), thumbs = document.getElementById("thumbs"), gal = document.getElementById("gal");
-const now = document.getElementById("sNow"), all = document.getElementById("sAll"), bar = document.getElementById("sBar");
+const slides = document.getElementById("slides"), gal = document.getElementById("gal");
+const bar = document.getElementById("sBar");
 const playBtn = document.getElementById("sPlay");
 const PAUSE = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
 const PLAY = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>';
@@ -20,11 +20,8 @@ function build() {
   order = shuffle(files);
   slides.innerHTML = order.map((f, i) =>
     `<figure class="slide${i === 0 ? " on" : ""}" aria-hidden="${i !== 0}"><img src="${i < 2 ? big(f) : ""}" data-src="${big(f)}" alt="Still ${i + 1} of ${order.length}" ${i ? 'loading="lazy"' : 'fetchpriority="high"'}></figure>`).join("");
-  thumbs.innerHTML = order.map((f, i) =>
-    `<button class="th${i === 0 ? " on" : ""}" type="button" role="tab" aria-selected="${i === 0}" aria-label="Show still ${i + 1}" data-i="${i}"><img src="${small(f)}" alt="" loading="lazy"></button>`).join("");
   gal.innerHTML = order.map((f, i) =>
     `<button class="gi" type="button" data-i="${i}" aria-label="Open still ${i + 1} in the slideshow"><img src="${small(f)}" alt="" loading="lazy"></button>`).join("");
-  all.textContent = order.length;
   idx = 0; go(0, true);
 }
 
@@ -32,16 +29,12 @@ function load(i) { const im = slides.children[i]?.querySelector("img"); if (im &
 
 function go(i, first) {
   const n = order.length; i = (i + n) % n;
-  const s = slides.children, t = thumbs.children;
-  if (!first) { s[idx].classList.remove("on"); s[idx].setAttribute("aria-hidden", "true"); t[idx].classList.remove("on"); t[idx].setAttribute("aria-selected", "false"); }
+  const s = slides.children;
+  if (!first) { s[idx].classList.remove("on"); s[idx].setAttribute("aria-hidden", "true"); }
   idx = i; load(i); load((i + 1) % n);
   s[i].classList.add("on"); s[i].setAttribute("aria-hidden", "false");
   // restart the slow zoom on the new slide
   const im = s[i].querySelector("img"); im.style.animation = "none"; void im.offsetWidth; im.style.animation = "";
-  t[i].classList.add("on"); t[i].setAttribute("aria-selected", "true");
-  // scroll only the strip sideways, never the page
-  thumbs.scrollTo({left: t[i].offsetLeft - (thumbs.clientWidth - t[i].clientWidth) / 2, behavior: first || reduce ? "auto" : "smooth"});
-  now.textContent = i + 1;
   restart();
 }
 
@@ -60,15 +53,12 @@ function setPlay(p) {
   restart();
 }
 
-document.getElementById("sPrev").addEventListener("click", () => go(idx - 1));
-document.getElementById("sNext").addEventListener("click", () => go(idx + 1));
 playBtn.addEventListener("click", () => setPlay(!playing));
 document.getElementById("shuffle").addEventListener("click", build);
-thumbs.addEventListener("click", e => { const b = e.target.closest(".th"); if (b) go(+b.dataset.i); });
 gal.addEventListener("click", e => {
   const b = e.target.closest(".gi"); if (!b) return;
   go(+b.dataset.i);
-  document.querySelector(".show").scrollIntoView({behavior: reduce ? "auto" : "smooth", block: "center"});
+  window.scrollTo({top: 0, behavior: reduce ? "auto" : "smooth"});
 });
 const show = document.querySelector(".show");
 show.addEventListener("mouseenter", () => { hover = true; restart(); });
