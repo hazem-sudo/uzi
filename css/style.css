@@ -265,3 +265,11 @@ header.wrap.scrolled{background:rgba(10,10,11,.94);box-shadow:0 10px 30px rgba(0
 }
 @media(max-width:720px) and (prefers-reduced-motion:reduce){nav#mainnav,.menu-btn span{transition:none}}
 .hero{grid-template-columns:minmax(0,1fr)}
+/* stills gallery: smaller tiles, more per row (thumbs are 640px so they stay sharp) */
+.gal{columns:6;column-gap:10px}
+.gi{margin:0 0 10px;border-radius:3px}
+.gal-wrap .bar{margin-bottom:24px}
+@media(max-width:1280px){.gal{columns:5}}
+@media(max-width:1000px){.gal{columns:4}}
+@media(max-width:720px){.gal{columns:3;column-gap:6px}.gi{margin-bottom:6px}}
+.stats + .labels{border-top:0}
